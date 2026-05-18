@@ -23,20 +23,18 @@ class _BotonCalculadoraState extends State<BotonCalculadora>
   late AnimationController _controller;
   late Animation<double> _animScale;
 
-  bool get esBotonAmarillo =>
-      widget.texto == 'CE' || widget.texto == '⌫' || widget.texto == '%';
-
   @override
   void initState() {
     super.initState();
+
     _controller = AnimationController(
       vsync: this,
-      duration: const Duration(milliseconds: 100),
+      duration: const Duration(milliseconds: 90),
     );
 
     _animScale = Tween<double>(
       begin: 1.0,
-      end: 0.92,
+      end: 0.94,
     ).animate(CurvedAnimation(parent: _controller, curve: Curves.easeOut));
 
     _controller.addStatusListener((status) {
@@ -59,50 +57,50 @@ class _BotonCalculadoraState extends State<BotonCalculadora>
 
   @override
   Widget build(BuildContext context) {
-    final Color fondoOscuro = Colors.black;
-    final Color fondoClaro = Colors.white;
+    final isDark = widget.esTemaOscuro;
 
-    final Color fondoOperacionOscuro = const Color(0xFFFFD700);
-    final Color fondoOperacionClaro = Colors.black;
+    // 🎯 colores base
+    final Color normalDark = Colors.black;
+    final Color normalLight = Colors.white;
 
-    final bool usarFondoAmarillo = esBotonAmarillo || widget.esOperacion;
+    final Color opDark = const Color(0xFFFFD700); // amarillo batman
+    final Color opLight = Colors.black;
 
-    final Color fondo = usarFondoAmarillo
-        ? (widget.esTemaOscuro ? fondoOperacionOscuro : fondoOperacionClaro)
-        : (widget.esTemaOscuro ? fondoOscuro : fondoClaro);
+    final bool isOperation = widget.esOperacion;
 
-    final Color textoColor = usarFondoAmarillo
-        ? (widget.esTemaOscuro ? Colors.black : Colors.white)
-        : (widget.esTemaOscuro ? Colors.white : Colors.black);
+    final Color background = isOperation
+        ? (isDark ? opDark : opLight)
+        : (isDark ? normalDark : normalLight);
 
-    List<BoxShadow> sombras = [];
-    if (widget.esTemaOscuro) {
-      sombras = [
-        BoxShadow(
-          color: Colors.black87,
-          offset: const Offset(6, 6),
-          blurRadius: 8,
-        ),
-        BoxShadow(
-          color: Colors.grey.shade800,
-          offset: const Offset(-4, -4),
-          blurRadius: 6,
-        ),
-      ];
-    } else {
-      sombras = [
-        const BoxShadow(
-          color: Color(0xFFBEBEBE),
-          offset: Offset(6, 6),
-          blurRadius: 8,
-        ),
-        const BoxShadow(
-          color: Colors.white,
-          offset: Offset(-6, -6),
-          blurRadius: 8,
-        ),
-      ];
-    }
+    final Color textColor = isOperation
+        ? (isDark ? Colors.black : Colors.white)
+        : (isDark ? Colors.white : Colors.black);
+
+    final List<BoxShadow> shadows = isDark
+        ? [
+            const BoxShadow(
+              color: Colors.black87,
+              offset: Offset(6, 6),
+              blurRadius: 8,
+            ),
+            const BoxShadow(
+              color: Colors.grey,
+              offset: Offset(-3, -3),
+              blurRadius: 6,
+            ),
+          ]
+        : [
+            const BoxShadow(
+              color: Color(0xFFBEBEBE),
+              offset: Offset(6, 6),
+              blurRadius: 8,
+            ),
+            const BoxShadow(
+              color: Colors.white,
+              offset: Offset(-6, -6),
+              blurRadius: 8,
+            ),
+          ];
 
     return ScaleTransition(
       scale: _animScale,
@@ -110,19 +108,21 @@ class _BotonCalculadoraState extends State<BotonCalculadora>
         onTap: _onTap,
         child: Container(
           decoration: BoxDecoration(
-            color: fondo,
-            borderRadius: BorderRadius.circular(14),
-            boxShadow: sombras,
+            color: background,
+            borderRadius: BorderRadius.circular(16),
+            boxShadow: shadows,
           ),
           child: Center(
-            child: Text(
-              widget.texto,
-              style: TextStyle(
-                color: textoColor,
-                fontSize: 22,
-                fontWeight: FontWeight.w600,
-              ),
-            ),
+            child: widget.texto == 'camera'
+                ? Icon(Icons.camera_alt, size: 26, color: textColor)
+                : Text(
+                    widget.texto,
+                    style: TextStyle(
+                      fontSize: 22,
+                      fontWeight: FontWeight.w600,
+                      color: textColor,
+                    ),
+                  ),
           ),
         ),
       ),

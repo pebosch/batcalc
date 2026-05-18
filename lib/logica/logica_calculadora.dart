@@ -1,7 +1,13 @@
+import 'dart:math';
+
 class LogicaCalculadora {
+  String _ultimaOperacionMostrada = '';
   String _expresion = '';
+  String _ultimoResultado = '0';
 
   String get expresion => _expresion;
+  String get ultimaOperacion => _ultimaOperacionMostrada;
+  String get ultimoResultado => _ultimoResultado;
 
   void presionarBoton(String token) {
     if (token == 'CE') {
@@ -21,236 +27,200 @@ class LogicaCalculadora {
       return;
     }
 
+    // SIGNO (SOLO UNO)
     if (token == '+/−') {
-      _cambiarSignoUltimoNumero();
+      _toggleSigno();
+      return;
+    }
+
+    if (token == '√') {
+      _expresion += 'sqrt:';
+      return;
+    }
+
+    if (token == 'x²') {
+      _expresion += ':pow2';
+      return;
+    }
+
+    if (token == 'Ans') {
+      _expresion += _ultimoResultado;
+      return;
+    }
+
+    if (token == 'CAM') {
       return;
     }
 
     _expresion += token;
   }
 
+  // =========================
+  // EVALUACIÓN
+  // =========================
+
   void _evaluarExpresion() {
-    if (_expresion.trim().isEmpty) return;
+    // 🚫 Si no hay nada útil que evaluar, se queda en 0
+    if (_expresion.trim().isEmpty || _expresion == '0') {
+      _expresion = '0';
+      _ultimaOperacionMostrada = '';
+      return;
+    }
 
     try {
-      final rpn = _toRPN(_expresion);
-      final result = _evalRPN(rpn);
+      String expr = _expresion;
 
-      if (result.isInfinite || result.isNaN) {
-        _expresion = 'Error';
-      } else {
-        if (result % 1 == 0) {
-          _expresion = result.toInt().toString();
-        } else {
-          _expresion = _formatDecimal(result, 10);
-        }
-      }
-    } catch (e) {
-      _expresion = 'Error';
+      expr = expr
+          .replaceAll('×', '*')
+          .replaceAll('÷', '/')
+          .replaceAll('−', '-')
+          .replaceAll(' ', '');
+
+      expr = _resolverEspeciales(expr);
+
+      final resultado = _evaluarSimple(expr);
+
+      _ultimoResultado = _formatear(resultado);
+
+      _ultimaOperacionMostrada = formatearParaPantalla(_expresion);
+
+      _expresion = _ultimoResultado;
+    } catch (_) {
+      _expresion = '0';
     }
   }
 
-  void _cambiarSignoUltimoNumero() {
+  // =========================
+  // √ y x²
+  // =========================
+
+  String _resolverEspeciales(String expr) {
+    while (expr.contains('sqrt:')) {
+      final match = RegExp(r'sqrt:(-?\d+\.?\d*)').firstMatch(expr);
+      if (match == null) break;
+
+      final valor = double.parse(match.group(1)!);
+      final resultado = sqrt(valor);
+
+      expr = expr.replaceFirst(match.group(0)!, resultado.toString());
+    }
+
+    while (expr.contains(':pow2')) {
+      final match = RegExp(r'(-?\d+\.?\d*):pow2').firstMatch(expr);
+      if (match == null) break;
+
+      final valor = double.parse(match.group(1)!);
+      final resultado = valor * valor;
+
+      expr = expr.replaceFirst(match.group(0)!, resultado.toString());
+    }
+
+    return expr;
+  }
+
+  // =========================
+  // ARITMÉTICA ROBUSTA
+  // =========================
+
+  double _evaluarSimple(String expr) {
+    final tokens = <String>[];
+    final buffer = StringBuffer();
+
+    for (int i = 0; i < expr.length; i++) {
+      final c = expr[i];
+
+      // 🔥 número negativo SOLO si es inicio o después de operador
+      if (c == '-' && (i == 0 || '+-*/%'.contains(expr[i - 1]))) {
+        buffer.write(c);
+        continue;
+      }
+
+      // operador
+      if ('+-*/%'.contains(c)) {
+        if (buffer.isNotEmpty) {
+          tokens.add(buffer.toString());
+          buffer.clear();
+        }
+        tokens.add(c);
+        continue;
+      }
+
+      buffer.write(c);
+    }
+
+    if (buffer.isNotEmpty) {
+      tokens.add(buffer.toString());
+    }
+
+    double result = double.parse(tokens[0]);
+
+    for (int i = 1; i < tokens.length; i += 2) {
+      final op = tokens[i];
+      final num = double.parse(tokens[i + 1]);
+
+      switch (op) {
+        case '+':
+          result += num;
+          break;
+        case '-':
+          result -= num;
+          break;
+        case '*':
+          result *= num;
+          break;
+        case '/':
+          result /= num;
+          break;
+        case '%':
+          result %= num;
+          break;
+      }
+    }
+
+    return result;
+  }
+
+  // =========================
+  // SIGNO (CORRECTO)
+  // =========================
+
+  void _toggleSigno() {
     if (_expresion.isEmpty) return;
 
-    int i = _expresion.length - 1;
-    while (i >= 0 && _esParteNumero(_expresion[i])) {
-      i--;
-    }
-    final start = i + 1;
-    final ultimo = _expresion.substring(start);
-    if (ultimo.isEmpty) return;
+    final regex = RegExp(r'(-?\d+\.?\d*)$');
+    final match = regex.firstMatch(_expresion);
 
-    if (start - 1 >= 0 && _expresion[start - 1] == '-') {
-      final beforeMinusIndex = start - 2;
-      if (beforeMinusIndex < 0 ||
-          _esOperador(_expresion[beforeMinusIndex]) ||
-          _expresion[beforeMinusIndex] == '(') {
-        _expresion = _expresion.substring(0, start - 1) + ultimo;
-        return;
-      } else {}
-    }
+    if (match == null) return;
 
-    if (start == 0) {
-      _expresion = '-$_expresion';
+    final numero = match.group(0)!;
+    final start = match.start;
+
+    if (numero.startsWith('-')) {
+      _expresion = _expresion.substring(0, start) + numero.substring(1);
     } else {
-      final before = _expresion[start - 1];
-      if (before == '(') {
-        _expresion = '${_expresion.substring(0, start)}-$ultimo';
-      } else if (_esOperador(before)) {
-        _expresion = '${_expresion.substring(0, start)}-$ultimo';
-      } else {
-        _expresion = '${_expresion.substring(0, start)}(0-$ultimo)';
-      }
+      _expresion = _expresion.substring(0, start) + '-$numero';
     }
   }
 
-  bool _esParteNumero(String ch) {
-    return RegExp(r'[0-9.]').hasMatch(ch);
+  void setOperacionCompleta(String operacion, String resultado) {
+    _ultimaOperacionMostrada = operacion;
+    _expresion = resultado;
   }
 
-  bool _esOperador(String ch) {
-    return '+−-×*/÷%'.contains(ch);
+  String formatearParaPantalla(String expr) {
+    return expr
+        .replaceAll('sqrt:', '√')
+        .replaceAll(':pow2', '²')
+        .replaceAll('*', '×')
+        .replaceAll('/', '÷')
+        .replaceAll('-', '−');
   }
 
-  List<String> _toRPN(String expr) {
-    final tokens = <String>[];
-    int i = 0;
-    while (i < expr.length) {
-      final ch = expr[i];
+  // =========================
+  // FORMATO
+  // =========================
 
-      if (ch == ' ') {
-        i++;
-        continue;
-      }
-
-      if (RegExp(r'[0-9.]').hasMatch(ch)) {
-        int j = i + 1;
-        while (j < expr.length && RegExp(r'[0-9.]').hasMatch(expr[j])) {
-          j++;
-        }
-        tokens.add(expr.substring(i, j));
-        i = j;
-        continue;
-      }
-
-      if (ch == '×' || ch == '÷' || ch == '−' || ch == '%') {
-        tokens.add(ch);
-        i++;
-        continue;
-      }
-
-      if (ch == '+' ||
-          ch == '-' ||
-          ch == '*' ||
-          ch == '/' ||
-          ch == '(' ||
-          ch == ')') {
-        tokens.add(ch);
-        i++;
-        continue;
-      }
-
-      tokens.add(ch);
-      i++;
-    }
-
-    final output = <String>[];
-    final ops = <String>[];
-
-    int precedence(String op) {
-      if (op == '+' || op == '-' || op == '−') return 1;
-      if (op == '×' || op == '÷' || op == '*' || op == '/' || op == '%') {
-        return 2;
-      }
-      return 0;
-    }
-
-    bool isLeftAssoc(String op) {
-      return true;
-    }
-
-    for (var token in tokens) {
-      if (RegExp(r'^[0-9]+(\.[0-9]+)?$').hasMatch(token)) {
-        output.add(token);
-      } else if (token == '(') {
-        ops.add(token);
-      } else if (token == ')') {
-        while (ops.isNotEmpty && ops.last != '(') {
-          output.add(ops.removeLast());
-        }
-        if (ops.isNotEmpty && ops.last == '(') {
-          ops.removeLast();
-        } else {
-          throw Exception('Mismatched parentheses');
-        }
-      } else {
-        String op = token;
-        if (op == '−') op = '-';
-        if (op == '×') op = '*';
-        if (op == '÷') op = '/';
-
-        while (ops.isNotEmpty && ops.last != '(') {
-          String top = ops.last;
-          String topNorm = top;
-          if (topNorm == '−') topNorm = '-';
-          if (topNorm == '×') topNorm = '*';
-          if (topNorm == '÷') topNorm = '/';
-          if ((isLeftAssoc(op) && precedence(topNorm) >= precedence(op)) ||
-              (!isLeftAssoc(op) && precedence(topNorm) > precedence(op))) {
-            output.add(ops.removeLast());
-          } else {
-            break;
-          }
-        }
-        ops.add(op);
-      }
-    }
-
-    while (ops.isNotEmpty) {
-      final op = ops.removeLast();
-      if (op == '(' || op == ')') throw Exception('Mismatched parentheses');
-      output.add(op);
-    }
-
-    return output;
-  }
-
-  double _evalRPN(List<String> tokens) {
-    final stack = <double>[];
-
-    double parseNum(String s) {
-      return double.parse(s);
-    }
-
-    for (var t in tokens) {
-      String op = t;
-      if (op == '−') op = '-';
-      if (op == '×') op = '*';
-      if (op == '÷') op = '/';
-
-      if (RegExp(r'^[0-9]+(\.[0-9]+)?$').hasMatch(op)) {
-        stack.add(parseNum(op));
-      } else if ('+-*/%'.contains(op)) {
-        if (stack.length < 2) throw Exception('Invalid expression');
-        final b = stack.removeLast();
-        final a = stack.removeLast();
-        double res;
-        switch (op) {
-          case '+':
-            res = a + b;
-            break;
-          case '-':
-            res = a - b;
-            break;
-          case '*':
-            res = a * b;
-            break;
-          case '/':
-            if (b == 0) throw Exception('Division by zero');
-            res = a / b;
-            break;
-          case '%':
-            if (b == 0) throw Exception('Modulo by zero');
-            res = a % b;
-            break;
-          default:
-            throw Exception('Operador desconocido');
-        }
-        stack.add(res);
-      } else {
-        throw Exception('Token desconocido $t');
-      }
-    }
-
-    if (stack.length != 1) throw Exception('Expresión inválida');
-    return stack.single;
-  }
-
-  String _formatDecimal(double val, int maxDecimals) {
-    String s = val.toStringAsFixed(maxDecimals);
-
-    s = s.replaceFirst(RegExp(r'\.?0+$'), '');
-    return s;
+  String _formatear(double v) {
+    return v.toStringAsFixed(10).replaceFirst(RegExp(r'\.?0+$'), '');
   }
 }

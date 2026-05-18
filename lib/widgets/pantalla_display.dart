@@ -10,6 +10,15 @@ class PantallaDisplay extends StatelessWidget {
     required this.esTemaOscuro,
   });
 
+  String _formatear(String t) {
+    return t
+        .replaceAll('sqrt:', '√')
+        .replaceAll(':pow2', '²')
+        .replaceAll('*', '×')
+        .replaceAll('/', '÷')
+        .replaceAll('-', '−');
+  }
+
   @override
   Widget build(BuildContext context) {
     final colorTexto = esTemaOscuro ? Colors.yellow : Colors.black;
@@ -17,12 +26,11 @@ class PantallaDisplay extends StatelessWidget {
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 20),
-      decoration: BoxDecoration(color: Colors.transparent),
       child: SingleChildScrollView(
         scrollDirection: Axis.horizontal,
         reverse: true,
         child: Text(
-          texto.isEmpty ? '0' : texto,
+          _formatear(texto.isEmpty ? '0' : texto),
           textAlign: TextAlign.right,
           style: TextStyle(
             color: colorTexto,

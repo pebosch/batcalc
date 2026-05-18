@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-
+import 'pantallas/camera_screen.dart';
 import 'tema.dart';
 import 'pantallas/pantalla_calculadora.dart';
 
@@ -21,9 +21,21 @@ class AppCalculadoraBatman extends StatelessWidget {
             debugShowCheckedModeBanner: false,
             title: 'Calculadora Batman',
             theme: temaProv.temaActual,
-            home: PantallaCalculadora(
-              onCambiarTema: () => temaProv.cambiarTema(),
-              esTemaOscuro: temaProv.esOscuro,
+            home: Builder(
+              builder: (context) {
+                return PantallaCalculadora(
+                  onCambiarTema: () => temaProv.cambiarTema(),
+                  esTemaOscuro: temaProv.esOscuro,
+                  onAbrirCamara: () async {
+                    final result = await Navigator.push(
+                      context,
+                      MaterialPageRoute(builder: (_) => const CameraScreen()),
+                    );
+
+                    return result;
+                  },
+                );
+              },
             ),
           );
         },
