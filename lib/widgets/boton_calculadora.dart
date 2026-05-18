@@ -59,11 +59,10 @@ class _BotonCalculadoraState extends State<BotonCalculadora>
   Widget build(BuildContext context) {
     final isDark = widget.esTemaOscuro;
 
-    // 🎯 colores base
     final Color normalDark = Colors.black;
     final Color normalLight = Colors.white;
 
-    final Color opDark = const Color(0xFFFFD700); // amarillo batman
+    final Color opDark = const Color(0xFFFFD700);
     final Color opLight = Colors.black;
 
     final bool isOperation = widget.esOperacion;

@@ -23,23 +23,35 @@ class _PantallaCalculadoraState extends State<PantallaCalculadora> {
   final LogicaCalculadora logica = LogicaCalculadora();
 
   final List<String> botones = [
-    // 🔹 FILA 1
-    'camera', '√', 'x²', 'Ans',
+    'camera',
+    '√',
+    'x²',
+    'Ans',
 
-    // 🔹 FILA 2
-    'CE', '⌫', '%', '÷',
+    'CE',
+    '⌫',
+    '%',
+    '÷',
 
-    // 🔹 FILA 3
-    '7', '8', '9', '×',
+    '7',
+    '8',
+    '9',
+    '×',
 
-    // 🔹 FILA 4
-    '4', '5', '6', '+',
+    '4',
+    '5',
+    '6',
+    '+',
 
-    // 🔹 FILA 5
-    '1', '2', '3', '−',
+    '1',
+    '2',
+    '3',
+    '−',
 
-    // 🔹 FILA 6
-    '+/−', '0', '.', '=',
+    '+/−',
+    '0',
+    '.',
+    '=',
   ];
 
   void _handleTap(String texto) async {

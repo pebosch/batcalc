@@ -27,7 +27,6 @@ class LogicaCalculadora {
       return;
     }
 
-    // SIGNO (SOLO UNO)
     if (token == '+/−') {
       _toggleSigno();
       return;
@@ -55,12 +54,7 @@ class LogicaCalculadora {
     _expresion += token;
   }
 
-  // =========================
-  // EVALUACIÓN
-  // =========================
-
   void _evaluarExpresion() {
-    // 🚫 Si no hay nada útil que evaluar, se queda en 0
     if (_expresion.trim().isEmpty || _expresion == '0') {
       _expresion = '0';
       _ultimaOperacionMostrada = '';
@@ -90,10 +84,6 @@ class LogicaCalculadora {
     }
   }
 
-  // =========================
-  // √ y x²
-  // =========================
-
   String _resolverEspeciales(String expr) {
     while (expr.contains('sqrt:')) {
       final match = RegExp(r'sqrt:(-?\d+\.?\d*)').firstMatch(expr);
@@ -118,10 +108,6 @@ class LogicaCalculadora {
     return expr;
   }
 
-  // =========================
-  // ARITMÉTICA ROBUSTA
-  // =========================
-
   double _evaluarSimple(String expr) {
     final tokens = <String>[];
     final buffer = StringBuffer();
@@ -129,13 +115,11 @@ class LogicaCalculadora {
     for (int i = 0; i < expr.length; i++) {
       final c = expr[i];
 
-      // 🔥 número negativo SOLO si es inicio o después de operador
       if (c == '-' && (i == 0 || '+-*/%'.contains(expr[i - 1]))) {
         buffer.write(c);
         continue;
       }
 
-      // operador
       if ('+-*/%'.contains(c)) {
         if (buffer.isNotEmpty) {
           tokens.add(buffer.toString());
@@ -180,10 +164,6 @@ class LogicaCalculadora {
     return result;
   }
 
-  // =========================
-  // SIGNO (CORRECTO)
-  // =========================
-
   void _toggleSigno() {
     if (_expresion.isEmpty) return;
 
@@ -215,10 +195,6 @@ class LogicaCalculadora {
         .replaceAll('/', '÷')
         .replaceAll('-', '−');
   }
-
-  // =========================
-  // FORMATO
-  // =========================
 
   String _formatear(double v) {
     return v.toStringAsFixed(10).replaceFirst(RegExp(r'\.?0+$'), '');

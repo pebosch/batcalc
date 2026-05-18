@@ -69,7 +69,6 @@ class _CameraScreenState extends State<CameraScreen> {
         "image": image.path,
       };
 
-      // 🔥 IMPORTANTE: retrasar navegación 1 frame
       Future.delayed(Duration.zero, () {
         if (mounted && Navigator.canPop(context)) {
           Navigator.pop(context, data);
