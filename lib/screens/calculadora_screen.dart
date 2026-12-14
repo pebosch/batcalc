@@ -50,7 +50,7 @@ class _PantallaCalculadoraState extends State<PantallaCalculadora> {
 
     '+/−',
     '0',
-    ',',
+    '.',
     '=',
   ];
 
