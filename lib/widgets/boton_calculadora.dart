@@ -62,7 +62,7 @@ class _BotonCalculadoraState extends State<BotonCalculadora>
     const normalDark = Color(0xFF181D26);
     const normalLight = Color(0xFFF8FAFC);
 
-    const accent = Color(0xFFFFD700);
+    const accent = Color(0xFFFFC107);
 
     final bool isOperation = widget.esOperacion;
     final bool isEquals = widget.texto == '=';

@@ -89,7 +89,7 @@ class _CameraScreenState extends State<CameraScreen> {
 
       floatingActionButtonLocation: FloatingActionButtonLocation.centerFloat,
       floatingActionButton: FloatingActionButton(
-        backgroundColor: Colors.yellow,
+        backgroundColor: const Color(0xFFFFC107),
         onPressed: _takePhoto,
         child: const Icon(Icons.camera_alt),
       ),

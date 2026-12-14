@@ -19,7 +19,7 @@ class AppCalculadoraBatman extends StatelessWidget {
         builder: (context, temaProv, _) {
           return MaterialApp(
             debugShowCheckedModeBanner: false,
-            title: 'Calculadora Batman',
+            title: 'Mathbat',
             theme: temaProv.temaActual,
             home: Builder(
               builder: (context) {

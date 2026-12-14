@@ -96,11 +96,23 @@ class _PantallaCalculadoraState extends State<PantallaCalculadora> {
         titleSpacing: 18,
         title: Row(
           children: [
-            Image.asset('assets/batman.png', height: 54),
+            Image.asset('assets/mathbat.png', height: 28),
             const SizedBox(width: 10),
             Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
+                Text(
+                  'BATMATH',
+                  style: TextStyle(
+                    color: esOscuro
+                        ? const Color(0xFFF8FAFC)
+                        : const Color(0xFF111318),
+                    fontSize: 16,
+                    fontWeight: FontWeight.w800,
+                    letterSpacing: 0,
+                  ),
+                ),
+                /*
                 Text(
                   'BATMAN CALCULATOR',
                   style: TextStyle(
@@ -112,6 +124,19 @@ class _PantallaCalculadoraState extends State<PantallaCalculadora> {
                     letterSpacing: 0,
                   ),
                 ),
+                */
+                Text(
+                  'Darkness meets precision',
+                  style: TextStyle(
+                    color: esOscuro
+                        ? const Color(0xFF7C8594)
+                        : const Color(0xFF697386),
+                    fontSize: 11,
+                    fontWeight: FontWeight.w700,
+                    letterSpacing: 0,
+                  ),
+                ),
+                /*
                 Text(
                   'Wayne Enterprises',
                   style: TextStyle(
@@ -123,6 +148,7 @@ class _PantallaCalculadoraState extends State<PantallaCalculadora> {
                     letterSpacing: 0,
                   ),
                 ),
+                */
               ],
             ),
           ],
@@ -136,7 +162,7 @@ class _PantallaCalculadoraState extends State<PantallaCalculadora> {
               icon: Icon(
                 esOscuro ? Icons.light_mode_outlined : Icons.dark_mode_outlined,
                 color: esOscuro
-                    ? const Color(0xFFFFD700)
+                    ? const Color(0xFFFFC107)
                     : const Color(0xFF111318),
               ),
             ),

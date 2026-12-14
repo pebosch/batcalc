@@ -25,7 +25,7 @@ class PantallaDisplay extends StatelessWidget {
         ? const Color(0xFF10141C)
         : const Color(0xFFF8FAFC);
     final colorTexto = esTemaOscuro
-        ? const Color(0xFFFFD700)
+        ? const Color(0xFFFFC107)
         : const Color(0xFF111318);
     final border = esTemaOscuro
         ? const Color(0xFF272D38)

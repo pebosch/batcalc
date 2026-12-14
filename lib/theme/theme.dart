@@ -18,7 +18,7 @@ final ThemeData temaOscuro = ThemeData(
   scaffoldBackgroundColor: const Color(0xFF080A0F),
   useMaterial3: true,
   colorScheme: const ColorScheme.dark(
-    primary: Color(0xFFFFD700),
+    primary: Color(0xFFFFC107),
     onPrimary: Color(0xFF111318),
     secondary: Color(0xFF3B82F6),
     surface: Color(0xFF141821),
@@ -36,7 +36,7 @@ final ThemeData temaClaro = ThemeData(
   useMaterial3: true,
   colorScheme: const ColorScheme.light(
     primary: Color(0xFF111318),
-    onPrimary: Color(0xFFFFD700),
+    onPrimary: Color(0xFFFFC107),
     secondary: Color(0xFF2563EB),
     surface: Color(0xFFF8FAFC),
     onSurface: Color(0xFF111318),

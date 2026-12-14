@@ -46,7 +46,7 @@ dev_dependencies:
 flutter_icons:
   android: true
   ios: true
-  image_path: "assets/batman.png" # Aquí pones tu logo
+  image_path: "assets/mathbat.png" # Aquí pones tu logo
 
 
   # The "flutter_lints" package below contains a set of recommended lints to
@@ -61,7 +61,7 @@ flutter_icons:
 # The following section is specific to Flutter packages.
 flutter:
   assets:
-    - assets/batman.png
+    - assets/
 
   # The following line ensures that the Material Icons font is
   # included with your application, so that you can use the icons in
