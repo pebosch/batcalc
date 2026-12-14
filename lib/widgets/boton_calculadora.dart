@@ -59,47 +59,41 @@ class _BotonCalculadoraState extends State<BotonCalculadora>
   Widget build(BuildContext context) {
     final isDark = widget.esTemaOscuro;
 
-    final Color normalDark = Colors.black;
-    final Color normalLight = Colors.white;
+    const normalDark = Color(0xFF181D26);
+    const normalLight = Color(0xFFF8FAFC);
 
-    final Color opDark = const Color(0xFFFFD700);
-    final Color opLight = Colors.black;
+    const accent = Color(0xFFFFD700);
 
     final bool isOperation = widget.esOperacion;
+    final bool isEquals = widget.texto == '=';
 
-    final Color background = isOperation
-        ? (isDark ? opDark : opLight)
-        : (isDark ? normalDark : normalLight);
+    final Color background = isEquals
+        ? accent
+        : isOperation
+            ? (isDark ? const Color(0xFF252B36) : const Color(0xFFE6EAF0))
+            : (isDark ? normalDark : normalLight);
 
-    final Color textColor = isOperation
-        ? (isDark ? Colors.black : Colors.white)
-        : (isDark ? Colors.white : Colors.black);
+    final Color textColor = isEquals
+        ? const Color(0xFF111318)
+        : isOperation
+            ? (isDark ? accent : const Color(0xFF111318))
+            : (isDark ? const Color(0xFFF8FAFC) : const Color(0xFF111318));
 
-    final List<BoxShadow> shadows = isDark
-        ? [
-            const BoxShadow(
-              color: Colors.black87,
-              offset: Offset(6, 6),
-              blurRadius: 8,
-            ),
-            const BoxShadow(
-              color: Colors.grey,
-              offset: Offset(-3, -3),
-              blurRadius: 6,
-            ),
-          ]
-        : [
-            const BoxShadow(
-              color: Color(0xFFBEBEBE),
-              offset: Offset(6, 6),
-              blurRadius: 8,
-            ),
-            const BoxShadow(
-              color: Colors.white,
-              offset: Offset(-6, -6),
-              blurRadius: 8,
-            ),
-          ];
+    final borderColor = isEquals
+        ? accent
+        : isOperation
+            ? (isDark ? const Color(0xFF343C49) : const Color(0xFFD3D9E2))
+            : (isDark ? const Color(0xFF2A303C) : const Color(0xFFE0E5EC));
+
+    final List<BoxShadow> shadows = [
+      BoxShadow(
+        color: isDark
+            ? const Color(0x66000000)
+            : const Color(0x1A44546F),
+        offset: const Offset(0, 5),
+        blurRadius: 10,
+      ),
+    ];
 
     return ScaleTransition(
       scale: _animScale,
@@ -108,20 +102,24 @@ class _BotonCalculadoraState extends State<BotonCalculadora>
         child: Container(
           decoration: BoxDecoration(
             color: background,
-            borderRadius: BorderRadius.circular(16),
+            borderRadius: BorderRadius.circular(8),
+            border: Border.all(color: borderColor),
             boxShadow: shadows,
           ),
           child: Center(
             child: widget.texto == 'camera'
-                ? Icon(Icons.camera_alt, size: 26, color: textColor)
-                : Text(
-                    widget.texto,
-                    style: TextStyle(
-                      fontSize: 22,
-                      fontWeight: FontWeight.w600,
-                      color: textColor,
-                    ),
-                  ),
+                ? Icon(Icons.camera_alt_outlined, size: 25, color: textColor)
+                : widget.texto == '⌫'
+                    ? Icon(Icons.backspace_outlined, size: 23, color: textColor)
+                    : Text(
+                        widget.texto,
+                        style: TextStyle(
+                          fontSize: widget.texto.length > 2 ? 17 : 21,
+                          fontWeight: isEquals ? FontWeight.w800 : FontWeight.w700,
+                          color: textColor,
+                          letterSpacing: 0,
+                        ),
+                      ),
           ),
         ),
       ),

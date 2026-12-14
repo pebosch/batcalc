@@ -21,11 +21,35 @@ class PantallaDisplay extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colorTexto = esTemaOscuro ? Colors.yellow : Colors.black;
+    final background = esTemaOscuro
+        ? const Color(0xFF10141C)
+        : const Color(0xFFF8FAFC);
+    final colorTexto = esTemaOscuro
+        ? const Color(0xFFFFD700)
+        : const Color(0xFF111318);
+    final border = esTemaOscuro
+        ? const Color(0xFF272D38)
+        : const Color(0xFFD4DAE3);
 
     return Container(
       width: double.infinity,
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 20),
+      height: 116,
+      padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
+      alignment: Alignment.bottomRight,
+      decoration: BoxDecoration(
+        color: background,
+        borderRadius: BorderRadius.circular(8),
+        border: Border.all(color: border),
+        boxShadow: [
+          BoxShadow(
+            color: esTemaOscuro
+                ? const Color(0xAA000000)
+                : const Color(0x1A42526C),
+            blurRadius: 18,
+            offset: const Offset(0, 8),
+          ),
+        ],
+      ),
       child: SingleChildScrollView(
         scrollDirection: Axis.horizontal,
         reverse: true,
@@ -34,8 +58,10 @@ class PantallaDisplay extends StatelessWidget {
           textAlign: TextAlign.right,
           style: TextStyle(
             color: colorTexto,
-            fontSize: 36,
-            fontWeight: FontWeight.w400,
+            fontSize: 42,
+            height: 1,
+            fontWeight: FontWeight.w600,
+            letterSpacing: 0,
           ),
         ),
       ),

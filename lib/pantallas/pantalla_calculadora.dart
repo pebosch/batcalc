@@ -24,13 +24,13 @@ class _PantallaCalculadoraState extends State<PantallaCalculadora> {
 
   final List<String> botones = [
     'camera',
-    '√',
-    'x²',
-    'Ans',
-
     'CE',
+    'C',
     '⌫',
-    '%',
+
+    '1/x',
+    'x²',
+    '√',
     '÷',
 
     '7',
@@ -41,16 +41,16 @@ class _PantallaCalculadoraState extends State<PantallaCalculadora> {
     '4',
     '5',
     '6',
-    '+',
+    '−',
 
     '1',
     '2',
     '3',
-    '−',
+    '+',
 
     '+/−',
     '0',
-    '.',
+    ',',
     '=',
   ];
 
@@ -83,27 +83,91 @@ class _PantallaCalculadoraState extends State<PantallaCalculadora> {
   Widget build(BuildContext context) {
     final bool esOscuro = widget.esTemaOscuro;
 
+    final background = esOscuro
+        ? const Color(0xFF080A0F)
+        : const Color(0xFFE9EDF2);
+
     return Scaffold(
+      backgroundColor: background,
       appBar: AppBar(
-        centerTitle: true,
-        title: GestureDetector(
-          onTap: widget.onCambiarTema,
-          child: Image.asset('assets/batman.png', height: 42),
+        backgroundColor: background,
+        elevation: 0,
+        toolbarHeight: 68,
+        titleSpacing: 18,
+        title: Row(
+          children: [
+            Image.asset('assets/batman.png', height: 54),
+            const SizedBox(width: 10),
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  'BATCALC',
+                  style: TextStyle(
+                    color: esOscuro
+                        ? const Color(0xFFF8FAFC)
+                        : const Color(0xFF111318),
+                    fontSize: 16,
+                    fontWeight: FontWeight.w800,
+                    letterSpacing: 0,
+                  ),
+                ),
+                Text(
+                  'SYSTEM  /  01',
+                  style: TextStyle(
+                    color: esOscuro
+                        ? const Color(0xFF7C8594)
+                        : const Color(0xFF697386),
+                    fontSize: 9,
+                    fontWeight: FontWeight.w700,
+                    letterSpacing: 0,
+                  ),
+                ),
+              ],
+            ),
+          ],
         ),
+        actions: [
+          Padding(
+            padding: const EdgeInsets.only(right: 14),
+            child: IconButton(
+              tooltip: 'Cambiar tema',
+              onPressed: widget.onCambiarTema,
+              icon: Icon(
+                esOscuro ? Icons.light_mode_outlined : Icons.dark_mode_outlined,
+                color: esOscuro
+                    ? const Color(0xFFFFD700)
+                    : const Color(0xFF111318),
+              ),
+            ),
+          ),
+        ],
       ),
 
       body: SafeArea(
+        top: false,
         child: Column(
           children: [
             Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+              padding: const EdgeInsets.fromLTRB(16, 4, 16, 10),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.end,
                 children: [
                   if (logica.ultimaOperacion.isNotEmpty)
-                    Text(
-                      logica.ultimaOperacion,
-                      style: const TextStyle(fontSize: 20, color: Colors.grey),
+                    Padding(
+                      padding: const EdgeInsets.only(right: 8, bottom: 6),
+                      child: Text(
+                        logica.ultimaOperacion,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(
+                          fontSize: 16,
+                          color: esOscuro
+                              ? const Color(0xFF7C8594)
+                              : const Color(0xFF697386),
+                          letterSpacing: 0,
+                        ),
+                      ),
                     ),
 
                   PantallaDisplay(
@@ -116,13 +180,13 @@ class _PantallaCalculadoraState extends State<PantallaCalculadora> {
 
             Expanded(
               child: Padding(
-                padding: const EdgeInsets.all(12),
+                padding: const EdgeInsets.fromLTRB(16, 6, 16, 12),
                 child: GridView.builder(
                   itemCount: botones.length,
                   gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
                     crossAxisCount: 4,
-                    mainAxisSpacing: 12,
-                    crossAxisSpacing: 12,
+                    mainAxisSpacing: 9,
+                    crossAxisSpacing: 9,
                     childAspectRatio: 1.05,
                   ),
                   itemBuilder: (context, index) {
@@ -140,6 +204,8 @@ class _PantallaCalculadoraState extends State<PantallaCalculadora> {
                       'Ans',
                       'camera',
                       'CE',
+                      'C',
+                      '1/x',
                       '⌫',
                       '+/−',
                     ].contains(texto);

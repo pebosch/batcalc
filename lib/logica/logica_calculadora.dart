@@ -11,7 +11,14 @@ class LogicaCalculadora {
 
   void presionarBoton(String token) {
     if (token == 'CE') {
+      _borrarUltimoOperando();
+      return;
+    }
+
+    if (token == 'C') {
       _expresion = '';
+      _ultimaOperacionMostrada = '';
+      _ultimoResultado = '0';
       return;
     }
 
@@ -42,6 +49,11 @@ class LogicaCalculadora {
       return;
     }
 
+    if (token == '1/x') {
+      _calcularReciproco();
+      return;
+    }
+
     if (token == 'Ans') {
       _expresion += _ultimoResultado;
       return;
@@ -52,6 +64,36 @@ class LogicaCalculadora {
     }
 
     _expresion += token;
+  }
+
+  void _borrarUltimoOperando() {
+    if (_expresion.isEmpty) return;
+
+    int ultimoOperador = -1;
+
+    for (int i = _expresion.length - 1; i >= 0; i--) {
+      final caracter = _expresion[i];
+
+      if (caracter == '×' || caracter == '÷' || caracter == '+') {
+        ultimoOperador = i;
+        break;
+      }
+
+      if (caracter == '−' || caracter == '-') {
+        final esUnario = i == 0 ||
+            '+−×÷*-'.contains(_expresion[i - 1]);
+        if (!esUnario) {
+          ultimoOperador = i;
+          break;
+        }
+      }
+    }
+
+    if (ultimoOperador >= 0) {
+      _expresion = _expresion.substring(0, ultimoOperador + 1);
+    } else {
+      _expresion = '';
+    }
   }
 
   void _evaluarExpresion() {
@@ -162,6 +204,20 @@ class LogicaCalculadora {
     }
 
     return result;
+  }
+
+  void _calcularReciproco() {
+    if (_expresion.isEmpty) return;
+
+    final regex = RegExp(r'(-?\d+\.?\d*)$');
+    final match = regex.firstMatch(_expresion);
+    if (match == null) return;
+
+    final numero = double.tryParse(match.group(0)!);
+    if (numero == null || numero == 0) return;
+
+    final reciprocal = _formatear(1 / numero);
+    _expresion = _expresion.substring(0, match.start) + reciprocal;
   }
 
   void _toggleSigno() {

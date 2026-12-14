@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'pantallas/camera_screen.dart';
-import 'tema.dart';
-import 'pantallas/pantalla_calculadora.dart';
+import 'screens/camera_screen.dart';
+import 'theme/theme.dart';
+import 'screens/calculadora_screen.dart';
 
 void main() {
   runApp(const AppCalculadoraBatman());
