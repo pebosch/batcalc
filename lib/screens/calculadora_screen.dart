@@ -96,13 +96,20 @@ class _PantallaCalculadoraState extends State<PantallaCalculadora> {
         titleSpacing: 18,
         title: Row(
           children: [
-            Image.asset('assets/mathbat.png', height: 28),
+            Image.asset(
+              esOscuro
+                  ? 'assets/logo_dark.png'
+                  : 'assets/logo_light.png',
+              height: 42,
+              width: 42,
+              fit: BoxFit.contain,
+            ),
             const SizedBox(width: 10),
             Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'BATMATH',
+                  'CALCULADORA + IA',
                   style: TextStyle(
                     color: esOscuro
                         ? const Color(0xFFF8FAFC)
@@ -112,21 +119,8 @@ class _PantallaCalculadoraState extends State<PantallaCalculadora> {
                     letterSpacing: 0,
                   ),
                 ),
-                /*
                 Text(
-                  'BATMAN CALCULATOR',
-                  style: TextStyle(
-                    color: esOscuro
-                        ? const Color(0xFFF8FAFC)
-                        : const Color(0xFF111318),
-                    fontSize: 16,
-                    fontWeight: FontWeight.w800,
-                    letterSpacing: 0,
-                  ),
-                ),
-                */
-                Text(
-                  'Darkness meets precision',
+                  'Resuelve operaciones escritas a mano',
                   style: TextStyle(
                     color: esOscuro
                         ? const Color(0xFF7C8594)

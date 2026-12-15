@@ -1,5 +1,5 @@
-name: mathbat
-description: "Calculadora matemática"
+name: CalculadoraIA
+description: "Calculadora IA"
 # The following line prevents the package from being accidentally published to
 # pub.dev using `flutter pub publish`. This is preferred for private packages.
 publish_to: 'none' # Remove this line if you wish to publish to pub.dev
@@ -46,7 +46,7 @@ dev_dependencies:
 flutter_icons:
   android: true
   ios: true
-  image_path: "assets/mathbat.png" # Aquí pones tu logo
+  image_path: "assets/logo_calculadora.png" # Aquí pones tu logo
 
 
   # The "flutter_lints" package below contains a set of recommended lints to

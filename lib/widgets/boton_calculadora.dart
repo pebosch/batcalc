@@ -66,20 +66,21 @@ class _BotonCalculadoraState extends State<BotonCalculadora>
 
     final bool isOperation = widget.esOperacion;
     final bool isEquals = widget.texto == '=';
+    final bool isCamera = widget.texto == 'camera';
 
-    final Color background = isEquals
+    final Color background = isEquals || isCamera
         ? accent
         : isOperation
             ? (isDark ? const Color(0xFF252B36) : const Color(0xFFE6EAF0))
             : (isDark ? normalDark : normalLight);
 
-    final Color textColor = isEquals
+    final Color textColor = isEquals || isCamera
         ? const Color(0xFF111318)
         : isOperation
             ? (isDark ? accent : const Color(0xFF111318))
             : (isDark ? const Color(0xFFF8FAFC) : const Color(0xFF111318));
 
-    final borderColor = isEquals
+    final borderColor = isEquals || isCamera
         ? accent
         : isOperation
             ? (isDark ? const Color(0xFF343C49) : const Color(0xFFD3D9E2))
@@ -108,7 +109,39 @@ class _BotonCalculadoraState extends State<BotonCalculadora>
           ),
           child: Center(
             child: widget.texto == 'camera'
-                ? Icon(Icons.camera_alt_outlined, size: 25, color: textColor)
+                ? Stack(
+                    children: [
+                      Center(
+                        child: Icon(
+                          Icons.camera_alt_outlined,
+                          size: 30,
+                          color: textColor,
+                        ),
+                      ),
+                      Positioned(
+                        top: 5,
+                        left: 5,
+                        child: Container(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 5,
+                            vertical: 2,
+                          ),
+                          decoration: BoxDecoration(
+                            color: const Color(0xFF111318),
+                            borderRadius: BorderRadius.circular(4),
+                          ),
+                          child: const Text(
+                            'IA',
+                            style: TextStyle(
+                              color: Color(0xFFFFC107),
+                              fontSize: 9,
+                              fontWeight: FontWeight.w800,
+                            ),
+                          ),
+                        ),
+                      ),
+                    ],
+                  )
                 : widget.texto == '⌫'
                     ? Icon(Icons.backspace_outlined, size: 23, color: textColor)
                     : Text(
